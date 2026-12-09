@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { to: '/webtoons', label: 'Webtoons' },
   { to: '/games', label: 'Games' },
   { to: '/funny', label: 'Funny Stuff' },
+  { to: '/filmes', label: 'Filmes of a Lifetime' },
 ];
 
 export default function Navbar() {
