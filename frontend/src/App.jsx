@@ -8,6 +8,7 @@ import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import Games from './pages/Games';
 import FunnyStuff from './pages/FunnyStuff';
+import FilmesOfALifetime from './pages/FilmesOfALifetime';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Write from './pages/Write';
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/games" element={<Games />} />
           <Route path="/funny" element={<FunnyStuff />} />
+          <Route path="/filmes" element={<FilmesOfALifetime />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/write" element={
