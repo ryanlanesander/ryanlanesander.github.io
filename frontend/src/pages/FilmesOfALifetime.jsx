@@ -30,8 +30,6 @@ const PUT_DOWNS = [
   'A startup CEO describes his company as "Uber for crabs." Michael Douglas would never.',
 ];
 
-const RATING = '★★★★½';
-
 function Para({ children, ...rest }) {
   return (
     <Text fontFamily={SERIF} fontSize={{ base: 'lg', md: 'xl' }} lineHeight="1.75" color={INK} {...rest}>
@@ -67,29 +65,44 @@ function PullQuote({ children }) {
   );
 }
 
-function Review() {
+function ReviewHeader({ number, tagline, title, subtitle, credits, stars, starsLabel, starsNote }) {
   return (
-    <Box as="article">
-      <VStack spacing={2} align="center" textAlign="center" mb={10}>
-        <Text fontFamily={SERIF} letterSpacing="0.35em" fontSize="xs" textTransform="uppercase" color={DIM}>
-          Review № I &nbsp;·&nbsp; Projected in 35mm, as God and Bresson intended
-        </Text>
-        <Heading as="h2" fontFamily={SERIF} fontWeight="400" fontStyle="italic" fontSize={{ base: '4xl', md: '6xl' }} color={INK} lineHeight="1.1">
-          Carapace
-        </Heading>
-        <Text fontFamily={SERIF} fontSize="lg" color={DIM} fontStyle="italic">
-          (or, <i>The Ten Thousand Claws of Michael Douglas</i>)
-        </Text>
-        <Text fontFamily={SERIF} fontSize="sm" letterSpacing="0.2em" textTransform="uppercase" color={DIM} pt={2}>
-          dir. Ingeborg Vasskog-Thibault &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; 194 min &nbsp;·&nbsp; 1.33:1
-        </Text>
-        <Text fontSize="2xl" color={ACCENT} pt={2} aria-label="Four and a half stars">
-          {RATING}
-        </Text>
-        <Text fontFamily={SERIF} fontSize="xs" color={DIM} fontStyle="italic">
-          (I do not believe in stars. Stars are for the bourgeoisie. And yet.)
-        </Text>
-      </VStack>
+    <VStack spacing={2} align="center" textAlign="center" mb={10}>
+      <Text fontFamily={SERIF} letterSpacing="0.35em" fontSize="xs" textTransform="uppercase" color={DIM}>
+        Review № {number} &nbsp;·&nbsp; {tagline}
+      </Text>
+      <Heading as="h2" fontFamily={SERIF} fontWeight="400" fontStyle="italic" fontSize={{ base: '4xl', md: '6xl' }} color={INK} lineHeight="1.1">
+        {title}
+      </Heading>
+      <Text fontFamily={SERIF} fontSize="lg" color={DIM} fontStyle="italic">
+        {subtitle}
+      </Text>
+      <Text fontFamily={SERIF} fontSize="sm" letterSpacing="0.2em" textTransform="uppercase" color={DIM} pt={2}>
+        {credits}
+      </Text>
+      <Text fontSize="2xl" color={ACCENT} pt={2} aria-label={starsLabel}>
+        {stars}
+      </Text>
+      <Text fontFamily={SERIF} fontSize="xs" color={DIM} fontStyle="italic">
+        {starsNote}
+      </Text>
+    </VStack>
+  );
+}
+
+function ReviewCarapace() {
+  return (
+    <Box as="article" id="carapace" scrollMarginTop="72px">
+      <ReviewHeader
+        number="I"
+        tagline="Projected in 35mm, as God and Bresson intended"
+        title="Carapace"
+        subtitle={<>(or, <i>The Ten Thousand Claws of Michael Douglas</i>)</>}
+        credits="dir. Ingeborg Vasskog-Thibault · 2026 · 194 min · 1.33:1"
+        stars="★★★★½"
+        starsLabel="Four and a half stars"
+        starsNote="(I do not believe in stars. Stars are for the bourgeoisie. And yet.)"
+      />
 
       <VStack spacing={6} align="stretch">
         <Para>
@@ -196,6 +209,176 @@ function Review() {
   );
 }
 
+const ISSUE = [
+  { id: 'dessert', number: 'II', title: 'The Dessert and I' },
+  { id: 'carapace', number: 'I', title: 'Carapace' },
+];
+
+function Contents() {
+  return (
+    <VStack spacing={2} align="center" mb={12}>
+      <Text fontFamily={SERIF} letterSpacing="0.4em" fontSize="xs" textTransform="uppercase" color={DIM}>
+        In this issue
+      </Text>
+      {ISSUE.map(({ id, number, title }) => (
+        <Box
+          as="a"
+          key={id}
+          href={`#${id}`}
+          fontFamily={SERIF}
+          fontStyle="italic"
+          fontSize="xl"
+          color={INK}
+          _hover={{ color: ACCENT, textDecoration: 'none' }}
+        >
+          <Box as="span" fontStyle="normal" color={DIM} fontSize="sm" letterSpacing="0.2em" mr={3}>
+            № {number}
+          </Box>
+          {title}
+        </Box>
+      ))}
+    </VStack>
+  );
+}
+
+function Ornament() {
+  return (
+    <Text textAlign="center" color={ACCENT} fontFamily={SERIF} fontSize="2xl" letterSpacing="1em" my={16} aria-hidden>
+      ❦ ❦ ❦
+    </Text>
+  );
+}
+
+function ReviewDessert() {
+  return (
+    <Box as="article" id="dessert" scrollMarginTop="72px">
+      <ReviewHeader
+        number="II"
+        tagline="A comedy, a drama, a eulogy, a recipe"
+        title="The Dessert and I"
+        subtitle={<>Katt Williams, as you have never heard him</>}
+        credits="dir. Lucien Achterberg-Moss · 2026 · 141 min · 2.39:1"
+        stars="★★★★★"
+        starsLabel="Five stars"
+        starsNote="(Audiences gave it a C−. Audiences also gave a C− to the Lumière brothers' train.)"
+      />
+
+      <VStack spacing={6} align="stretch">
+        <Para>
+          <DropCap letter="L" />
+          et us begin with the trailer, since everyone else has. You know the moment. A shortbread
+          cookie, newly animate, regards its own crumbling hands in a mixing-bowl mirror and says, in
+          the unmistakable voice of Katt Williams: <i>"Oh hellllll naw. I'm a fuckin cookie?!?"</i>{' '}
+          The multiplex adores this. It has been clipped, looped, stitched and duetted into
+          oblivion. I am told it is on a mug. And I will say only this: the people who love that
+          line love it for all the wrong reasons, and I love it for all the right ones.
+        </Para>
+
+        <Para>
+          (I reproduce the dialogue faithfully. To bowdlerise a text is to betray it.)
+        </Para>
+
+        <Para>
+          Because what the trailer cannot tell you is that this line is not a joke. It is a
+          Brechtian rupture, an act of radical self-recognition, the moment a confection becomes a
+          subject. It is Descartes, if Descartes had been baked at 325 degrees for fourteen minutes.
+          Williams, in his first dramatic turn, delivers it not as a punchline but as a
+          <i> wound</i>. Listen to the fourth "l" in "hellllll." That is where the grief lives.
+        </Para>
+
+        <Para>
+          The premise is a fairy tale in the old, cruel, Germanic sense. A village witch (a
+          revelatory Delphine Okonkwo-Sterne, acting through what I can only describe as a
+          prosthetic of pure bitterness) is spurned by the son of the local baker. In revenge she
+          curses the bakery, and from that curse rises Ted Bread: a single shortbread cookie who
+          walks, talks, and is deeply, profoundly unhappy about it. Achterberg-Moss stages the
+          transformation with a mise en place so exacting (butter cubed, sugar sifted, every
+          bowl laid out at precisely room temperature) that it is impossible not to feel the
+          tragedy has been prepped in advance. Which, as we shall see, it has.
+        </Para>
+
+        <PullQuote>
+          "It is Descartes, if Descartes had been baked at 325 degrees for fourteen minutes."
+        </PullQuote>
+
+        <Para>
+          The second act is a picaresque, a road movie conducted entirely at countertop height. Ted
+          and the witch circle one another through a series of exquisitely composed two-shots, she
+          looming in a low-angle Dutch tilt, he shot from above as if already on a plate. The comedy
+          is broad; the drama is not. A cutaway in which Ted watches a toaster through a rain-streaked
+          window is held for so long that the audience at my screening began to laugh, then stopped,
+          then grew uneasy, then wept. This is what cinema is <i>for</i>.
+        </Para>
+
+        <Para>
+          And then the climax, which I will now spoil, because you were never going to see this
+          film anyway. The witch steps into a road. A car approaches. Ted Bread, who owes her
+          nothing, who knows she would never do the same for him, hurls himself in front of the
+          bumper. Achterberg-Moss shoots the impact at a thousand frames per second, and Ted does
+          not die so much as <i>disperse</i>: a slow-motion bloom of flour hanging in the golden
+          hour like a Turner sky. The mise en place of this sequence is beyond reproach. You can
+          tell the flour was measured out the night before.
+        </Para>
+
+        <Para>
+          What follows recontextualises everything. Ted's selflessness cracks something open in the
+          witch, and with it, a second curse breaks: the one placed on <i>her</i>. She was never a
+          witch at all. She was a gingerbread woman, hexed into human bitterness, as Ted had been
+          hexed into shortbread sweetness. The film has been a mirror the entire time. I gasped. A
+          man two seats over said "what," which I took as the highest available praise from someone
+          of his sensibilities.
+        </Para>
+
+        <PullQuote>
+          "Ted does not die so much as disperse: a slow-motion bloom of flour, hanging in the golden hour like a Turner sky."
+        </PullQuote>
+
+        <Para>
+          She gathers what is left of him into a thimble. (A thimble we have seen, of course, in the
+          cold open, sitting on the baker's windowsill: the purest Chekhov's thimble in recent
+          memory.) She carries Ted for the rest of her life, delivering motivational speeches. And
+          here the final rug is pulled. A slow tracking shot pulls back, and back, and back, to reveal
+          that the entire film has been her speech, delivered to a gymnasium of eighth-graders. The
+          framing device has been hiding in plain sight, in medias res, since the first frame. The
+          narrator has been unreliable, and she has been crying, and the bleachers have been
+          squeaking. Kurosawa would have needed four witnesses to do what she does with one thimble.
+        </Para>
+
+        <Para>
+          She finishes. Silence. A single student raises a hand. "Yes?" she says. And the child, in a
+          flat, perfect deadpan, asks: <i>"Uh... are you a fuckin cookie?"</i>
+        </Para>
+
+        <Para>
+          Smash cut to black. <i>Baba O'Riley</i> by The Who plays over the credits (not "Baba
+          O'Reilly," as the posters in the lobby had it, which tells you everything about who this
+          film was marketed to). The needle drop is, I think, the most daring of the decade: the
+          teenage wasteland, the gymnasium, the thimble, the flour. A whole life, sifted.
+        </Para>
+
+        <Para>
+          Audiences have called the ending "disappointing." They are correct, and that is the point.
+          The film bookends itself: it opens with a cookie asking if it is a cookie, and closes with
+          a child asking a cookie the same thing. The question was never answered because it cannot
+          be. We are all, in the end, asking whether we are cookies, and the only honest reply is
+          a guitar riff and a black screen. Life is disappointing. Endings are disappointing. Shortbread
+          is disappointing when compared to almost any other biscuit. To be disappointed by
+          <i> The Dessert and I</i> is to have understood it.
+        </Para>
+
+        <Para>
+          Katt Williams should win every award there is, and several that have not yet been
+          invented. I have already begun writing the letters to the committees.
+        </Para>
+
+        <Text fontFamily={SERIF} fontStyle="italic" fontSize="lg" color={DIM} textAlign="right" pt={2}>
+          Pairs well with a cold glass of milk and the slow death of the self.
+        </Text>
+      </VStack>
+    </Box>
+  );
+}
+
 function Encourage() {
   const [count, setCount] = useState(() => {
     try {
@@ -290,8 +473,11 @@ export default function FilmesOfALifetime() {
           </HStack>
         </VStack>
 
+        <Contents />
         <Divider borderColor="rgba(201,168,106,0.35)" mb={12} />
-        <Review />
+        <ReviewDessert />
+        <Ornament />
+        <ReviewCarapace />
         <Divider borderColor="rgba(201,168,106,0.35)" my={14} />
         <Encourage />
       </Container>
