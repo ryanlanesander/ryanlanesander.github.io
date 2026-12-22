@@ -13,6 +13,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Write from './pages/Write';
 import Admin from './pages/Admin';
+import Notebook from './pages/Notebook';
 import Webtoons from './pages/Webtoons';
 import WebtoonSeries from './pages/WebtoonSeries';
 import WebtoonReader from './pages/WebtoonReader';
@@ -38,6 +39,9 @@ export default function App() {
           } />
           <Route path="/write/:slug" element={
             <ProtectedRoute allowedRoles={['OWNER', 'WRITER']}><Write /></ProtectedRoute>
+          } />
+          <Route path="/notebook" element={
+            <ProtectedRoute><Notebook /></ProtectedRoute>
           } />
           <Route path="/admin" element={
             <ProtectedRoute allowedRoles={['OWNER']}><Admin /></ProtectedRoute>

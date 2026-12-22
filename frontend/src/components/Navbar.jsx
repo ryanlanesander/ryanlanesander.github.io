@@ -22,6 +22,9 @@ export default function Navbar() {
   };
 
   const roleLinks = [];
+  if (isLoggedIn) {
+    roleLinks.push({ to: '/notebook', label: 'Notebook' });
+  }
   if (user?.role === 'OWNER' || user?.role === 'WRITER') {
     roleLinks.push({ to: '/write', label: 'Write' });
   }
@@ -39,8 +42,12 @@ export default function Navbar() {
       top={0}
       zIndex={100}
       boxShadow="0 2px 8px rgba(0,0,0,0.3)"
+      // Narrow screens: keep one row and swipe sideways to reach every link.
+      overflowX="auto"
+      whiteSpace="nowrap"
+      sx={{ scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}
     >
-      <HStack spacing={0} align="stretch" minH="48px">
+      <HStack spacing={0} align="stretch" minH="48px" w="max-content" minW="100%">
         {[...NAV_LINKS, ...roleLinks].map(({ to, label }) => {
           const isActive = pathname === to || (to !== '/' && pathname.startsWith(to));
           return (
